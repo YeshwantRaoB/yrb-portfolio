@@ -1,5 +1,5 @@
 import { FiArrowRight } from 'react-icons/fi';
-import { FaCloud, FaCode, FaDatabase, FaServer, FaShieldAlt, FaTools } from 'react-icons/fa';
+import { FaCode, FaCogs, FaHandshake, FaServer, FaShieldAlt, FaSitemap } from 'react-icons/fa';
 import { engagementNote, processSteps, services } from '../data/portfolio';
 import Reveal from './Reveal';
 import SectionHeading from './SectionHeading';
@@ -7,10 +7,10 @@ import SectionHeading from './SectionHeading';
 const icons = {
   code: FaCode,
   server: FaServer,
+  erp: FaSitemap,
   shield: FaShieldAlt,
-  database: FaDatabase,
-  cloud: FaCloud,
-  tools: FaTools,
+  automation: FaCogs,
+  support: FaHandshake,
 };
 
 export default function Services() {

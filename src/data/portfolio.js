@@ -19,9 +19,8 @@ export const navItems = [
 ];
 
 export const heroFacts = [
-  { label: 'Experience', value: '3+ years hands-on' },
-  { label: 'Shipped', value: '7 projects' },
-  { label: 'Based in', value: 'Mangaluru, India' },
+  { label: 'Experience', value: '5+ years hands-on' },
+  { label: 'Currently', value: 'Software Developer at Indeeya' },
 ];
 
 export const coreStack = [
@@ -296,45 +295,45 @@ export const projects = [
 export const services = [
   {
     icon: 'code',
-    title: 'Full-stack web development',
+    title: 'Software development',
     description:
-      'Modern, responsive web applications built with React, Node.js and Tailwind CSS — from first concept to deployment.',
-    tags: ['React', 'Next.js', 'Node.js', 'REST APIs'],
+      'Practical web applications and internal tools built with React, Next.js, Node.js and C# (.NET) — from first concept to deployment.',
+    tags: ['React', 'Next.js', 'Node.js', 'C# / .NET'],
   },
   {
     icon: 'server',
-    title: 'System administration & DevOps',
+    title: 'IT infrastructure & system administration',
     description:
-      'Linux server management, CI/CD pipelines, containerisation and infrastructure automation.',
-    tags: ['Linux', 'Docker', 'CI/CD', 'Monitoring'],
+      'End-to-end ownership of IT environments — Linux and Windows servers, networking, virtualisation and day-to-day operations.',
+    tags: ['Linux', 'Networking', 'Virtualisation', 'Monitoring'],
+  },
+  {
+    icon: 'erp',
+    title: 'ERP solutions & implementation',
+    description:
+      'ERP setup, implementation and support that maps software to how the business actually runs, with workflow automation on top.',
+    tags: ['ERP implementation', 'Workflow automation', 'Data migration', 'Support'],
   },
   {
     icon: 'shield',
     title: 'Cybersecurity & hardening',
     description:
-      'Penetration testing, network hardening and compliance reviews to keep your infrastructure locked down.',
-    tags: ['Security audits', 'Hardening', 'VPN & firewalls', 'Compliance'],
+      'Hardening servers and networks, reviewing access and configurations, and putting the controls in place to keep infrastructure locked down.',
+    tags: ['Security audits', 'Hardening', 'VPN & firewalls', 'Monitoring'],
   },
   {
-    icon: 'database',
-    title: 'Database design & optimisation',
+    icon: 'automation',
+    title: 'Automation & scripting',
     description:
-      'PostgreSQL, MongoDB and cloud databases — schema design, migrations and query performance tuning.',
-    tags: ['Schema design', 'Query tuning', 'Migrations', 'Replication'],
+      'Bash and Python automation for the repetitive work — backups, reporting, deployments and routine IT operations.',
+    tags: ['Bash', 'Python', 'Backups', 'Task automation'],
   },
   {
-    icon: 'cloud',
-    title: 'Cloud infrastructure',
-    description:
-      'AWS architecture, serverless workloads and cost optimisation for applications that need to scale.',
-    tags: ['AWS', 'Serverless', 'Auto-scaling', 'Cost optimisation'],
-  },
-  {
-    icon: 'tools',
+    icon: 'support',
     title: 'Consulting & technical support',
     description:
-      'Ongoing technical support, architecture consultation and code reviews for your team and projects.',
-    tags: ['Code review', 'Architecture', 'Troubleshooting', 'Retainer support'],
+      'Ongoing technical support, troubleshooting and IT consulting for businesses that need a dependable technical partner.',
+    tags: ['IT consulting', 'Troubleshooting', 'Architecture', 'Retainer support'],
   },
 ];
 
@@ -400,42 +399,73 @@ export const skillGroups = [
 
 export const about = {
   paragraphs: [
-    "I'm Yeshwant Rao B, a full-stack developer and system administrator based in Mangaluru, India. For the past three years I've been building production web applications and the Linux infrastructure they run on — from React front-ends and Express APIs to self-hosted servers, VPNs and hardened networks.",
-    "I care about systems that are simple to operate and hard to break. I work with businesses as a freelance developer and infrastructure consultant, advocate for and contribute to open-source software, and regularly present at technical events and competitions.",
+    "I'm Yeshwant Rao B, a software developer and IT consultant based in Mangaluru, India. I work across software development, IT infrastructure, ERP solutions and cybersecurity — focusing on building practical solutions and improving business operations.",
+    "Currently I'm a Software Developer at Indeeya while also supporting IT and ERP operations as a consultant. My experience spans software development, system administration, networking, ERP implementation, automation and troubleshooting, and I enjoy solving real-world technical problems while continuously expanding my skills.",
   ],
   facts: [
     { label: 'Based in', value: 'Mangaluru, Karnataka' },
-    { label: 'Experience', value: '3+ years full-stack & sysadmin' },
-    { label: 'Education', value: 'Diploma in CSE, 2023–2026' },
+    { label: 'Experience', value: '5+ years · delivery & operations' },
+    { label: 'Currently', value: 'Software Developer at Indeeya' },
+    { label: 'Focus', value: 'Software · IT infra · ERP · Security' },
     { label: 'Languages', value: 'English · Hindi · Kannada · Telugu' },
     { label: 'Availability', value: 'Open to freelance projects' },
   ],
 };
 
-export const education = [
+export const experience = [
   {
-    qualification: 'Diploma in Computer Science & Engineering',
-    institution: 'Karnataka Govt. Polytechnic, Mangaluru',
-    period: '2023 – 2026',
-    points: [
-      'Scored 10.0 GPA in semesters 3–6, and 9.78 / 9.64 in semesters 1–2.',
-      'Core subjects: Data Structures, Java, Networking, Cybersecurity and Python.',
-      'Projects: Linux From Scratch distribution, self-hosted VPN server and secure web authentication.',
-      'Class Representative, Student Council Member, IQAC member and Head Student Placement Coordinator (2025–26).',
-    ],
+    role: 'Software Developer',
+    organization: 'Indeeya · Full-time',
+    period: 'Dec 2026 – Present',
+    location: 'Bengaluru, Karnataka · Hybrid',
+    summary:
+      'Working across software development, enterprise IT infrastructure and ERP consulting — contributing to software solutions while overseeing and supporting business technology environments.',
+    tags: ['Software Development', 'Project Management'],
   },
   {
-    qualification: 'Grade 10 — CBSE Board',
-    institution: 'The Narayana Group, Bengaluru',
-    period: '2022 – 2023',
-    points: [
-      'Scored 88.2% with distinction in Mathematics and Science.',
-      'Awarded Student of the Year and elected Student Body President.',
-    ],
+    role: 'System Administrator',
+    organization: 'MacPro Technologies Pvt Ltd · Full-time',
+    period: 'Mar 2026 – Dec 2026',
+    location: 'Bengaluru, Karnataka · On-site',
+    summary:
+      'Sole IT administrator responsible for managing the complete IT infrastructure and technology operations across the organisation.',
+    tags: ['ERP Implementations', 'Security Monitoring'],
+  },
+  {
+    role: 'Founder & IT Consultant',
+    organization: 'YRB Infotech Consultancy · Freelance',
+    period: 'May 2020 – Nov 2026',
+    location: 'Hybrid',
+    summary:
+      'Provided end-to-end IT consulting and software development services to businesses, from infrastructure and cybersecurity to automation, software and technical support.',
+    tags: ['Web Development', 'ERP', 'Cybersecurity', 'Automation'],
+  },
+  {
+    role: 'Software Developer Intern',
+    organization: 'META-i Technologies Pvt Ltd · Internship',
+    period: 'Oct 2025 – Mar 2026',
+    location: 'Bengaluru, Karnataka · On-site',
+    summary:
+      'Developed a bulk email management system in C# (.NET) with template management, CSV-based recipient uploads, SMTP integration and attachment support.',
+    tags: ['C# / .NET', 'SMTP', 'Database-driven apps'],
+  },
+  {
+    role: 'Network & Computer Lab Setup',
+    organization: 'Karnataka (Govt.) Polytechnic, Mangalore · Freelance',
+    period: 'Nov 2025',
+    location: 'Mangaluru, Karnataka · On-site',
+    summary:
+      'Planned and implemented a complete network and computer lab infrastructure, including system deployment, LAN connectivity, network configuration and workstation setup.',
+    tags: ['Networking', 'System Configuration', 'System Administration'],
   },
 ];
 
 export const certifications = [
+  {
+    title: 'Certified in Cybersecurity',
+    issuer: 'ISC2',
+    href: null,
+  },
   {
     title: 'Job Ready Employability Skills',
     issuer: 'Wadhwani Foundation',
@@ -475,16 +505,6 @@ export const recognition = [
     year: '2024',
     title: '2nd place — Paper Presentation',
     detail: '4th ISTE State Level Student Convention for Polytechnics.',
-  },
-  {
-    year: '2024',
-    title: 'Student council leader',
-    detail: 'Class Representative and Student Council Member across the first and second year of Diploma.',
-  },
-  {
-    year: '2023',
-    title: 'President & Student of the Year',
-    detail: 'Student Body President and Student of the Year at The Narayana Group.',
   },
   {
     year: null,

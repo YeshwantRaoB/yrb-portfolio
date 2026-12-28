@@ -22,7 +22,7 @@ export default function Hero() {
 
           <Reveal delay={80}>
             <p className="mt-7 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
-              Full-stack developer · System administrator
+              Software developer · IT consultant
             </p>
             <h1 className="mt-4 text-balance text-[2.5rem] font-medium leading-[1.04] tracking-[-0.03em] sm:text-6xl lg:text-[4.35rem]">
               I build fast web apps and the{' '}
@@ -36,9 +36,9 @@ export default function Hero() {
 
           <Reveal delay={160}>
             <p className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted sm:text-lg">
-              I&apos;m Yeshwant Rao B — a full-stack developer and system administrator in Mangaluru
-              with 3+ years of hands-on experience, from React and Next.js front-ends to Express
-              APIs, self-hosted servers and hardened networks.
+              I&apos;m Yeshwant Rao B — a software developer and IT consultant in Mangaluru with 5+
+              years of hands-on experience across software development, IT infrastructure, ERP
+              solutions and cybersecurity.
             </p>
           </Reveal>
 
@@ -102,7 +102,7 @@ export default function Hero() {
               />
               <figcaption className="border-t border-white/10 px-5 py-4 font-mono text-[11.5px] leading-relaxed text-ondark sm:px-6">
                 <p className="text-ondarkmuted">yeshwant@mangaluru ~ % whoami</p>
-                <p className="mt-1">→ full-stack developer &amp; system administrator</p>
+                <p className="mt-1">→ software developer &amp; IT consultant</p>
                 <p className="mt-1 flex items-center gap-2 text-accent">
                   <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
                   {profile.availability.toLowerCase()}

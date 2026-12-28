@@ -59,7 +59,7 @@ export default function Navbar() {
           <span className="flex flex-col leading-none">
             <span className="text-[15px] font-medium tracking-tight">{profile.name}</span>
             <span className="mt-1 hidden font-mono text-[10px] uppercase tracking-[0.16em] text-muted sm:block">
-              Full-stack · SysAdmin
+              Software · IT infra · ERP
             </span>
           </span>
         </a>
