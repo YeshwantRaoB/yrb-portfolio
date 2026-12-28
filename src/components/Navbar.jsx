@@ -1,105 +1,144 @@
-// src/components/Navbar.jsx
-import React, { useEffect, useRef, useState } from 'react';
-import { FaMoon, FaSun } from 'react-icons/fa';
+import { useEffect, useState } from 'react';
+import { FiArrowUpRight, FiMenu, FiX } from 'react-icons/fi';
+import { navItems, profile } from '../data/portfolio';
 
-const sections = ['about', 'projects', 'skills', 'achievements', 'contact'];
+const sectionIds = navItems.map((item) => item.id);
 
-const Navbar = ({ darkMode, setDarkMode }) => {
-  const [showNavbar, setShowNavbar] = useState(false);
-  const [activeSection, setActiveSection] = useState('');
-  const [underlineStyle, setUnderlineStyle] = useState({});
-  const linkRefs = useRef({});
+export default function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState('');
+  const [menuOpen, setMenuOpen] = useState(false);
 
-  // Handle scroll and active section
   useEffect(() => {
     const handleScroll = () => {
-      setShowNavbar(window.scrollY > 20);
-      const scrollY = window.scrollY + 150;
-
+      setScrolled(window.scrollY > 16);
+      const marker = window.scrollY + 140;
       let current = '';
-      sections.forEach((id) => {
-        const section = document.getElementById(id);
-        if (section && section.offsetTop <= scrollY) {
-          current = id;
-        }
+      sectionIds.forEach((id) => {
+        const element = document.getElementById(id);
+        if (element && element.offsetTop <= marker) current = id;
       });
-
-      if (current !== activeSection) {
-        setActiveSection(current);
-      }
+      setActive(current);
     };
 
-    window.addEventListener('scroll', handleScroll);
     handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [activeSection]);
+  }, []);
 
-  // Update underline position
   useEffect(() => {
-    const el = linkRefs.current[activeSection];
-    if (el) {
-      const rect = el.getBoundingClientRect();
-      const parentRect = el.parentElement.getBoundingClientRect();
-      setUnderlineStyle({
-        left: rect.left - parentRect.left + 'px',
-        width: rect.width + 'px',
-      });
-    }
-  }, [activeSection]);
+    if (!menuOpen) return undefined;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [menuOpen]);
+
+  const closeMenu = () => setMenuOpen(false);
 
   return (
-    <nav
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ease-in-out
-        ${showNavbar ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-6'}
-        bg-white/70 dark:bg-gray-800/70 backdrop-blur-md shadow-lg border-b border-gray-200 dark:border-gray-700
-      `}
+    <header
+      className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
+        scrolled || menuOpen
+          ? 'border-b border-line bg-paper/90 backdrop-blur-md'
+          : 'border-b border-transparent'
+      }`}
     >
-      <div className="container mx-auto px-6 py-3 flex justify-between items-center rounded-xl relative">
-        {/* Logo */}
-        <a href="#hero" className="flex items-center gap-3 group">
-          <span className="inline-block w-9 h-9 rounded-full bg-blue-600 flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform overflow-hidden">
-            <img
-              src={require('../assets/logo.jpg')}
-              alt="Logo"
-              className="w-8 h-8 object-cover rounded-full"
-            />
+      <nav
+        aria-label="Primary"
+        className="mx-auto flex h-[68px] w-full max-w-shell items-center justify-between px-6 sm:px-8"
+      >
+        <a href="#top" className="flex items-center gap-3" onClick={closeMenu}>
+          <span
+            aria-hidden="true"
+            className="flex h-9 w-9 items-center justify-center rounded-md bg-ink font-mono text-xs font-semibold tracking-tight text-accent"
+          >
+            YR
           </span>
-          <span className="text-2xl font-extrabold tracking-tight text-blue-600 dark:text-blue-400 drop-shadow group-hover:text-blue-800 dark:group-hover:text-blue-300 transition-colors">
-            Yeshwant Rao
+          <span className="flex flex-col leading-none">
+            <span className="text-[15px] font-medium tracking-tight">{profile.name}</span>
+            <span className="mt-1 hidden font-mono text-[10px] uppercase tracking-[0.16em] text-muted sm:block">
+              Software · IT infra · ERP
+            </span>
           </span>
         </a>
 
-        {/* Navigation Links */}
-        <div className="relative flex items-center gap-6">
-          {sections.map((section) => (
-            <a
-              key={section}
-              href={`#${section}`}
-              ref={(el) => (linkRefs.current[section] = el)}
-              className={`relative capitalize px-2 py-1 text-gray-700 dark:text-gray-200 font-medium transition hover:text-blue-600 dark:hover:text-blue-400`}
-            >
-              {section}
-            </a>
-          ))}
-
-          {/* Sliding underline */}
-          <span
-            className="absolute bottom-0 h-[2px] bg-blue-600 dark:bg-blue-400 transition-all duration-500 ease-in-out rounded-full"
-            style={underlineStyle}
-          />
-
-          {/* Dark Mode Button */}
-          <button
-            onClick={() => setDarkMode(!darkMode)}
-            className="ml-3 text-xl text-gray-600 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 transition p-2 rounded-full bg-gray-100 dark:bg-gray-700"
-            aria-label="Toggle Dark Mode"
+        <div className="hidden items-center gap-8 lg:flex">
+          <ul className="flex items-center gap-7">
+            {navItems.map((item) => (
+              <li key={item.id}>
+                <a
+                  href={`#${item.id}`}
+                  aria-current={active === item.id ? 'location' : undefined}
+                  className={`relative py-1 text-sm font-medium transition-colors ${
+                    active === item.id ? 'text-ink' : 'text-muted hover:text-ink'
+                  }`}
+                >
+                  {item.label}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute -bottom-1 left-0 h-0.5 rounded-full bg-ink transition-all duration-300 ${
+                      active === item.id ? 'w-full' : 'w-0'
+                    }`}
+                  />
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a
+            href={profile.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-full border border-ink px-4 py-2 text-sm font-medium transition-colors hover:bg-ink hover:text-paper"
           >
-            {darkMode ? <FaSun /> : <FaMoon />}
-          </button>
+            Résumé <FiArrowUpRight aria-hidden="true" className="text-base" />
+          </a>
         </div>
-      </div>
-    </nav>
-  );
-};
 
-export default Navbar;
+        <button
+          type="button"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-ink/20 text-ink transition-colors hover:border-ink lg:hidden"
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? <FiX aria-hidden="true" className="text-xl" /> : <FiMenu aria-hidden="true" className="text-xl" />}
+        </button>
+      </nav>
+
+      {menuOpen && (
+        <div id="mobile-menu" className="border-t border-line bg-paper lg:hidden">
+          <ul className="mx-auto flex w-full max-w-shell flex-col px-6 py-2 sm:px-8">
+            {navItems.map((item) => (
+              <li key={item.id} className="border-b border-line last:border-b-0">
+                <a
+                  href={`#${item.id}`}
+                  onClick={closeMenu}
+                  className="flex items-center justify-between py-4 text-lg font-medium tracking-tight"
+                >
+                  {item.label}
+                  <span aria-hidden="true" className="font-mono text-xs text-muted">
+                    /{item.id}
+                  </span>
+                </a>
+              </li>
+            ))}
+            <li className="py-4">
+              <a
+                href={profile.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={closeMenu}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper"
+              >
+                View résumé <FiArrowUpRight aria-hidden="true" className="text-base" />
+              </a>
+            </li>
+          </ul>
+        </div>
+      )}
+    </header>
+  );
+}

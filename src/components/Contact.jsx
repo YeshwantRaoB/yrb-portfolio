@@ -1,152 +1,87 @@
-// src/components/Contact.jsx
-import React from 'react';
-import { motion } from 'framer-motion';
-import { FaEnvelope, FaLinkedin, FaGithub, FaInstagram, FaYoutube } from 'react-icons/fa';
+import { FiArrowUp, FiArrowUpRight, FiGithub, FiInstagram, FiLinkedin, FiMail, FiYoutube } from 'react-icons/fi';
+import { profile, socials } from '../data/portfolio';
+import Reveal from './Reveal';
 
-const contactLinks = [
-  {
-    href: "mailto:byeshwantrao@gmail.com",
-    label: "Email",
-    icon: <FaEnvelope />,
-    color: "bg-blue-600 hover:bg-blue-700",
-  },
-  {
-    href: "https://www.linkedin.com/in/yeshwant-rao-b-9a9125288/",
-    label: "LinkedIn",
-    icon: <FaLinkedin />,
-    color: "bg-blue-500 hover:bg-blue-600",
-  },
-  {
-    href: "https://github.com/YeshwantRaoB",
-    label: "GitHub",
-    icon: <FaGithub />,
-    color: "bg-gray-800 hover:bg-gray-900",
-  },
-  {
-    href: "https://instagram.com/yeshwant_rao_",
-    label: "Instagram",
-    icon: <FaInstagram />,
-    color: "bg-pink-500 hover:bg-pink-600",
-  },
-  {
-    href: "https://youtube.com/@raobyeshwant",
-    label: "YouTube",
-    icon: <FaYoutube />,
-    color: "bg-red-600 hover:bg-red-700",
-  },
-];
-
-const Contact = () => {
-  return (
-    <section id="contact" className="py-20 px-2 sm:px-6 bg-gradient-to-br from-blue-100 via-white to-blue-200 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 transition-colors duration-300">
-      <div data-aos="fade-up" className="max-w-3xl mx-auto text-center">
-        <motion.h2
-          className="text-4xl font-extrabold text-blue-700 dark:text-blue-400 mb-8 tracking-tight"
-          initial={{ opacity: 0, y: -30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-          viewport={{ once: true }}
-        >
-          Get in Touch
-        </motion.h2>
-        <motion.p
-          className="text-lg text-gray-700 dark:text-gray-300 mb-10"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-          viewport={{ once: true }}
-        >
-          Have a project in mind or want to collaborate? Let me know how I can help!
-        </motion.p>
-        <motion.div
-          className="flex flex-row flex-nowrap justify-center gap-6 mb-10"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={{
-            hidden: {},
-            visible: {
-              transition: { staggerChildren: 0.15 }
-            }
-          }}
-        >
-          {contactLinks.map((link, idx) => (
-            <motion.a
-              key={link.label}
-              href={link.href}
-              target={link.href.startsWith('http') ? "_blank" : undefined}
-              rel={link.href.startsWith('http') ? "noopener noreferrer" : undefined}
-              className={`inline-flex items-center gap-2 px-6 py-3 rounded-lg text-white font-semibold text-lg shadow-lg transition-all duration-300 ${link.color}`}
-              whileHover={{ scale: 1.08, y: -4, boxShadow: "0 8px 32px rgba(59,130,246,0.15)" }}
-              whileTap={{ scale: 0.97 }}
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
-              aria-label={link.label}
-            >
-              {link.icon}
-              {link.label}
-            </motion.a>
-          ))}
-        </motion.div>
-        <motion.div
-          className="mt-10"
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7, delay: 0.3 }}
-          viewport={{ once: true }}
-        >
-         {/*  <motion.div
-            className="inline-block px-8 py-6 rounded-xl bg-white dark:bg-gray-800 shadow-lg border border-blue-200 dark:border-blue-900"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.4 }}
-            viewport={{ once: true }}
-          >
-            <span className="block text-lg text-blue-700 dark:text-blue-400 font-semibold mb-2">
-              Or just drop me a message!
-            </span>
-            <form
-              action="mailto:byeshwantrao@gmail.com"
-              method="POST"
-              encType="text/plain"
-              className="flex flex-col gap-4"
-            >
-              <input
-                type="text"
-                name="name"
-                placeholder="Your Name"
-                className="px-4 py-2 rounded-md border border-blue-300 focus:outline-none focus:ring-2 focus:ring-blue-400 dark:bg-gray-900 dark:text-white"
-                required
-              />
-              <input
-                type="email"
-                name="email"
-                placeholder="Your Email"
-                className="px-4 py-2 rounded-md border border-blue-300 focus:outline-none focus:ring-2 focus:ring-blue-400 dark:bg-gray-900 dark:text-white"
-                required
-              />
-              <textarea
-                name="message"
-                rows={3}
-                placeholder="Your Message"
-                className="px-4 py-2 rounded-md border border-blue-300 focus:outline-none focus:ring-2 focus:ring-blue-400 dark:bg-gray-900 dark:text-white"
-                required
-              />
-              <motion.button
-                type="submit"
-                className="bg-blue-600 text-white px-6 py-2 rounded-md hover:bg-blue-700 transition font-semibold"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                Send
-              </motion.button>
-            </form>
-          </motion.div> */}
-        </motion.div>
-      </div>
-    </section>
-  );
+const icons = {
+  github: FiGithub,
+  linkedin: FiLinkedin,
+  instagram: FiInstagram,
+  youtube: FiYoutube,
 };
 
-export default Contact;
+export default function Contact() {
+  const year = new Date().getFullYear();
+
+  return (
+    <footer id="contact" className="section-dark bg-ink text-ondark">
+      <div className="mx-auto w-full max-w-shell px-6 py-20 sm:px-8 sm:py-28">
+        <Reveal>
+          <p className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-ondarkmuted">
+            <span className="text-accent">04</span>
+            <span aria-hidden="true" className="h-px w-8 bg-ondarkmuted/50" />
+            <span>Contact</span>
+          </p>
+          <h2 className="mt-6 max-w-3xl text-balance text-4xl font-medium leading-[1.06] tracking-tight sm:text-5xl lg:text-6xl">
+            Have a project in mind? Let&apos;s build something reliable.
+          </h2>
+          <p className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-ondarkmuted sm:text-lg">
+            I&apos;m currently taking on freelance projects — web apps, infrastructure and security
+            work. Tell me what you&apos;re building and I&apos;ll get back to you.
+          </p>
+        </Reveal>
+
+        <Reveal delay={80} className="mt-10 flex flex-wrap items-center gap-3">
+          <a
+            href={`mailto:${profile.email}`}
+            className="inline-flex items-center gap-2.5 rounded-full bg-accent px-6 py-3.5 text-sm font-medium text-ink transition-colors hover:bg-accent/90"
+          >
+            <FiMail aria-hidden="true" className="text-base" /> {profile.email}
+          </a>
+          <a
+            href={profile.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border border-ondark/25 px-6 py-3.5 text-sm font-medium text-ondark transition-colors hover:border-ondark hover:bg-ondark hover:text-ink"
+          >
+            View résumé <FiArrowUpRight aria-hidden="true" className="text-base" />
+          </a>
+        </Reveal>
+
+        <Reveal delay={140} className="mt-14 border-t border-white/10 pt-10">
+          <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-ondarkmuted">
+            Elsewhere
+          </p>
+          <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
+            {socials.map((social) => {
+              const Icon = icons[social.icon];
+              return (
+                <li key={social.label}>
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-sm font-medium text-ondark transition-colors hover:text-accent"
+                  >
+                    <Icon aria-hidden="true" className="text-base" /> {social.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </Reveal>
+
+        <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-6 font-mono text-[11px] uppercase tracking-[0.12em] text-ondarkmuted sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © {year} {profile.name}. All rights reserved.
+          </p>
+          <a
+            href="#top"
+            className="inline-flex items-center gap-2 self-start transition-colors hover:text-ondark sm:self-auto"
+          >
+            Back to top <FiArrowUp aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </footer>
+  );
+}
