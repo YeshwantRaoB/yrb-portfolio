@@ -43,9 +43,9 @@ export default function Hero() {
 
           <Reveal delay={160}>
             <p className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted sm:text-lg">
-              I&apos;m Yeshwant Rao B — a software developer and IT consultant in Mangaluru with 5+
-              years of hands-on experience across software development, IT infrastructure, ERP
-              solutions and cybersecurity.
+              I&apos;m Yeshwant Rao B — a software developer and IT consultant with 5+ years of
+              hands-on experience across software development, IT infrastructure, ERP solutions
+              and cybersecurity.
             </p>
           </Reveal>
 
@@ -109,7 +109,7 @@ export default function Hero() {
                   <span className="h-2.5 w-2.5 rounded-full bg-accent/80" />
                 </span>
                 <p className="ml-2 font-mono text-[11px] tracking-[0.06em] text-ondarkmuted">
-                  yeshwant@mangaluru:~
+                  yeshwant@devbox:~
                 </p>
                 <span
                   aria-hidden="true"

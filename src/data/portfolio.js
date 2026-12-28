@@ -1,7 +1,6 @@
 export const profile = {
   name: 'Yeshwant Rao B',
   email: 'byeshwantrao@gmail.com',
-  location: 'Mangaluru, Karnataka · IST',
   availability: 'Available for freelance projects',
   resumeUrl:
     'https://drive.google.com/file/d/1BJTLqMPqL4a8PXV-h6l85I_a3bfqk5k0k/view?usp=sharing',
@@ -149,11 +148,10 @@ export const skillGroups = [
 
 export const about = {
   paragraphs: [
-    "I'm Yeshwant Rao B, a software developer and IT consultant based in Mangaluru, India. I work across software development, IT infrastructure, ERP solutions and cybersecurity — focusing on building practical solutions and improving business operations.",
+    "I'm Yeshwant Rao B, a software developer and IT consultant. I work across software development, IT infrastructure, ERP solutions and cybersecurity — focusing on building practical solutions and improving business operations.",
     "Currently I'm a Software Developer at Indeeya while also supporting IT and ERP operations as a consultant. My experience spans software development, system administration, networking, ERP implementation, automation and troubleshooting, and I enjoy solving real-world technical problems while continuously expanding my skills.",
   ],
   facts: [
-    { label: 'Based in', value: 'Mangaluru, Karnataka' },
     { label: 'Experience', value: '5+ years · delivery & operations' },
     { label: 'Currently', value: 'Software Developer at Indeeya' },
     { label: 'Focus', value: 'Software · IT infra · ERP · Security' },
@@ -214,7 +212,7 @@ export const certifications = [
   {
     title: 'Certified in Cybersecurity',
     issuer: 'ISC2',
-    href: null,
+    href: 'https://drive.google.com/file/d/1vrgpRxQnDgCcL30BY7Xgh8bdpN5JH6fq/view?usp=sharing',
   },
   {
     title: 'Job Ready Employability Skills',

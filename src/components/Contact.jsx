@@ -47,38 +47,27 @@ export default function Contact() {
           </a>
         </Reveal>
 
-        <Reveal delay={140} className="mt-14 grid gap-8 border-t border-white/10 pt-10 sm:grid-cols-2">
-          <div>
-            <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-ondarkmuted">
-              Elsewhere
-            </p>
-            <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
-              {socials.map((social) => {
-                const Icon = icons[social.icon];
-                return (
-                  <li key={social.label}>
-                    <a
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-sm font-medium text-ondark transition-colors hover:text-accent"
-                    >
-                      <Icon aria-hidden="true" className="text-base" /> {social.label}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-          <div className="sm:text-right">
-            <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-ondarkmuted">
-              Based in
-            </p>
-            <p className="mt-4 text-sm font-medium">{profile.location}</p>
-            <p className="mt-1 font-mono text-[11px] text-ondarkmuted">
-              Open to remote work worldwide
-            </p>
-          </div>
+        <Reveal delay={140} className="mt-14 border-t border-white/10 pt-10">
+          <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-ondarkmuted">
+            Elsewhere
+          </p>
+          <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
+            {socials.map((social) => {
+              const Icon = icons[social.icon];
+              return (
+                <li key={social.label}>
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-sm font-medium text-ondark transition-colors hover:text-accent"
+                  >
+                    <Icon aria-hidden="true" className="text-base" /> {social.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
         </Reveal>
 
         <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-6 font-mono text-[11px] uppercase tracking-[0.12em] text-ondarkmuted sm:flex-row sm:items-center sm:justify-between">
