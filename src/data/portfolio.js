@@ -7,7 +7,6 @@ export const profile = {
   availability: 'Available for freelance projects',
   resumeUrl:
     'https://drive.google.com/file/d/1BJTLqMPqL4a8PXV-h6l85I_a3bfqk5k0k/view?usp=sharing',
-  photo: image('profile.jpg'),
 };
 
 export const navItems = [

@@ -2,6 +2,13 @@ import { FiArrowRight, FiArrowUpRight } from 'react-icons/fi';
 import { coreStack, heroFacts, profile } from '../data/portfolio';
 import Reveal from './Reveal';
 
+const focusAreas = [
+  'software development',
+  'IT infrastructure & system administration',
+  'ERP solutions & implementation',
+  'cybersecurity & automation',
+];
+
 export default function Hero() {
   return (
     <section className="relative overflow-hidden border-b border-line">
@@ -28,7 +35,7 @@ export default function Hero() {
               I build fast web apps and the{' '}
               <span className="relative inline-block">
                 <span aria-hidden="true" className="absolute inset-x-0 bottom-[0.14em] h-[0.3em] bg-accent" />
-                <span className="relative">Linux infrastructure</span>
+                <span className="relative">infrastructure</span>
               </span>{' '}
               behind them.
             </h1>
@@ -86,28 +93,69 @@ export default function Hero() {
         </div>
 
         <Reveal delay={140} className="lg:col-span-5">
-          <figure className="relative mx-auto w-full max-w-md lg:ml-auto lg:mr-0">
+          <figure
+            aria-label="Terminal summary of Yeshwant Rao B's role and focus areas"
+            className="relative mx-auto w-full max-w-md lg:ml-auto lg:mr-0"
+          >
             <div
               aria-hidden="true"
               className="absolute -inset-3 -z-10 rounded-[28px] border border-line"
             />
             <div className="overflow-hidden rounded-2xl border border-ink/15 bg-ink shadow-[0_30px_60px_-30px_rgba(17,19,21,0.5)]">
-              <img
-                src={profile.photo}
-                alt="Portrait of Yeshwant Rao B"
-                width="960"
-                height="960"
-                fetchPriority="high"
-                className="aspect-square w-full object-cover"
-              />
-              <figcaption className="border-t border-white/10 px-5 py-4 font-mono text-[11.5px] leading-relaxed text-ondark sm:px-6">
-                <p className="text-ondarkmuted">yeshwant@mangaluru ~ % whoami</p>
-                <p className="mt-1">→ software developer &amp; IT consultant</p>
-                <p className="mt-1 flex items-center gap-2 text-accent">
-                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
-                  {profile.availability.toLowerCase()}
+              <div className="flex items-center gap-2 border-b border-white/10 px-5 py-3.5 sm:px-6">
+                <span aria-hidden="true" className="flex gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-accent/80" />
+                </span>
+                <p className="ml-2 font-mono text-[11px] tracking-[0.06em] text-ondarkmuted">
+                  yeshwant@mangaluru:~
                 </p>
-              </figcaption>
+                <span
+                  aria-hidden="true"
+                  className="ml-auto font-mono text-[10px] uppercase tracking-[0.16em] text-ondarkmuted"
+                >
+                  zsh
+                </span>
+              </div>
+
+              <div className="space-y-5 px-5 py-6 font-mono text-[12px] leading-relaxed text-ondark sm:px-6 sm:text-[12.5px]">
+                <div>
+                  <p className="text-ondarkmuted">
+                    <span aria-hidden="true" className="mr-2 text-accent">
+                      $
+                    </span>
+                    whoami
+                  </p>
+                  <p className="mt-1.5">
+                    Yeshwant Rao B — software developer &amp; IT consultant
+                  </p>
+                </div>
+
+                <div>
+                  <p className="text-ondarkmuted">
+                    <span aria-hidden="true" className="mr-2 text-accent">
+                      $
+                    </span>
+                    cat focus.txt
+                  </p>
+                  <ul className="mt-2 space-y-1.5">
+                    {focusAreas.map((area) => (
+                      <li key={area} className="flex gap-2.5">
+                        <span aria-hidden="true" className="text-accent">
+                          ▸
+                        </span>
+                        {area}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <p aria-hidden="true" className="flex items-center gap-2 text-ondarkmuted">
+                  <span className="text-accent">$</span>
+                  <span className="inline-block h-3.5 w-[7px] animate-pulse bg-accent" />
+                </p>
+              </div>
             </div>
           </figure>
         </Reveal>
