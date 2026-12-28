@@ -3,7 +3,7 @@ export const profile = {
   email: 'byeshwantrao@gmail.com',
   availability: 'Available for freelance projects',
   resumeUrl:
-    'https://drive.google.com/file/d/1BJTLqMPqL4a8PXV-h6l85I_a3bfqk5k0k/view?usp=sharing',
+    'https://drive.google.com/file/d/1xhPcokH9Mv7wJrPcXt9Om9qibHFHitYI/view?usp=sharing',
 };
 
 export const navItems = [
