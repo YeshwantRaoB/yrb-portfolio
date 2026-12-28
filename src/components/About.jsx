@@ -8,7 +8,7 @@ export default function About() {
     <section id="about" className="border-t border-line bg-surface py-20 sm:py-28">
       <div className="mx-auto w-full max-w-shell px-6 sm:px-8">
         <Reveal>
-          <SectionHeading index="04" label="About" title="The person behind the systems." />
+          <SectionHeading index="03" label="About" title="The person behind the systems." />
         </Reveal>
 
         <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-16">

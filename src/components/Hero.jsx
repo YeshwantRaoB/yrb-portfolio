@@ -51,10 +51,10 @@ export default function Hero() {
 
           <Reveal delay={220} className="mt-9 flex flex-wrap items-center gap-3">
             <a
-              href="#work"
+              href="#services"
               className="group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 text-sm font-medium text-paper transition-colors hover:bg-ink/85"
             >
-              See selected work
+              Explore services
               <FiArrowRight
                 aria-hidden="true"
                 className="text-base transition-transform group-hover:translate-x-0.5"

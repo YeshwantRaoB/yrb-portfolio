@@ -15,11 +15,11 @@ const icons = {
 
 export default function Services() {
   return (
-    <section id="services" className="border-y border-line bg-surface py-20 sm:py-28">
+    <section id="services" className="border-b border-line bg-surface py-20 sm:py-28">
       <div className="mx-auto w-full max-w-shell px-6 sm:px-8">
         <Reveal>
           <SectionHeading
-            index="02"
+            index="01"
             label="Services"
             title="What I can do for your team."
             description="Six areas where I help businesses ship faster and run more reliable systems — as a freelancer or alongside your existing team."

@@ -17,7 +17,7 @@ export default function Contact() {
       <div className="mx-auto w-full max-w-shell px-6 py-20 sm:px-8 sm:py-28">
         <Reveal>
           <p className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-ondarkmuted">
-            <span className="text-accent">05</span>
+            <span className="text-accent">04</span>
             <span aria-hidden="true" className="h-px w-8 bg-ondarkmuted/50" />
             <span>Contact</span>
           </p>

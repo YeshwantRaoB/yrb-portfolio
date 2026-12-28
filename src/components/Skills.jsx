@@ -55,7 +55,7 @@ export default function Skills() {
       <div className="mx-auto w-full max-w-shell px-6 sm:px-8">
         <Reveal>
           <SectionHeading
-            index="03"
+            index="02"
             label="Stack"
             title="Tools I reach for."
             description="A working toolkit rather than a checklist — grouped by where each piece gets used."
