@@ -1,240 +1,99 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import {
+  FaAws,
   FaBrain,
-  FaTools,
+  FaChalkboardTeacher,
+  FaCogs,
+  FaDatabase,
+  FaJava,
   FaNetworkWired,
   FaTerminal,
-  FaCogs,
-  FaJava,
-  FaDatabase,
-  FaAws,
-  FaChalkboardTeacher,
+  FaTools,
 } from 'react-icons/fa';
 import {
-  SiVirtualbox,
+  SiDocker,
+  SiExpress,
+  SiFirebase,
   SiGithub,
   SiHtml5,
-  SiCss3,
+  SiLinux,
+  SiMongodb,
+  SiNextdotjs,
+  SiPython,
   SiReact,
   SiTailwindcss,
-  SiLinux,
-  SiPython,
-  SiExpress,
-  SiNextdotjs,
-  SiMongodb,
-  SiFirebase,
 } from 'react-icons/si';
+import { skillGroups } from '../data/portfolio';
+import Reveal from './Reveal';
+import SectionHeading from './SectionHeading';
 
-const skills = [
-  {
-    id: 1,
-    title: 'Linux',
-    icon: <SiLinux />,
-    desc: 'Command line, scripting, and system administration.',
-    color: 'text-black dark:text-gray-100',
-  },
-  {
-    id: 4,
-    title: 'Computer Hardware',
-    icon: <FaTools />,
-    desc: 'Hands-on expertise in system assembly and troubleshooting.',
-    color: 'text-yellow-500',
-  },
-  {
-    id: 13,
-    title: 'Problem Solving',
-    icon: <FaCogs />,
-    desc: 'Debugging and designing logical systems.',
-    color: 'text-indigo-500',
-  },
-   {
-    id: 2,
-    title: 'Virtualization',
-    icon: <SiVirtualbox />,
-    desc: 'KVM, Docker, and Proxmox for virtual infrastructure.',
-    color: 'text-purple-500',
-  },
-  {
-    id: 3,
-    title: 'Open Source Software',
-    icon: <SiGithub />,
-    desc: 'Using and contributing to FOSS tools.',
-    color: 'text-black dark:text-white',
-  },
-  {
-    id: 100,
-    title: 'AI Prompt Engineering',
-    icon: <FaBrain />,
-    desc: 'Crafting efficient prompts for ChatGPT, DALL·E, and Sora.',
-    color: 'text-pink-500',
-  },
-  {
-    id: 5,
-    title: 'Networking',
-    icon: <FaNetworkWired />,
-    desc: 'IP, DNS, routing, VPN, firewalls, and remote access.',
-    color: 'text-blue-500',
-  },
-  {
-    id: 6,
-    title: 'HTML',
-    icon: <SiHtml5 />,
-    desc: 'Semantic and accessible markup for modern websites.',
-    color: 'text-orange-600',
-  },
-  {
-    id: 7,
-    title: 'CSS',
-    icon: <SiCss3 />,
-    desc: 'Animations, layout systems (Flexbox & Grid).',
-    color: 'text-blue-400',
-  },
-  {
-    id: 8,
-    title: 'React.js',
-    icon: <SiReact />,
-    desc: 'Component-based frontend development with hooks.',
-    color: 'text-cyan-400',
-  },
-  {
-    id: 9,
-    title: 'Tailwind CSS',
-    icon: <SiTailwindcss />,
-    desc: 'Utility-first styling framework for modern UIs.',
-    color: 'text-teal-500',
-  },
-  
-  {
-    id: 12,
-    title: 'Terminal & Scripting',
-    icon: <FaTerminal />,
-    desc: 'Bash automation, scripting, and CLI mastery.',
-    color: 'text-gray-600 dark:text-gray-300',
-  },
-  {
-  id: 14,
-  title: 'Python',
-  icon: <SiPython />,
-  desc: 'Proficient in scripting, automation, and building backend systems with Python.',
-  color: 'text-yellow-400',
-},
-{
-  id: 15,
-  title: 'Java',
-  icon: <FaJava />,
-  desc: 'Strong grasp of OOP concepts and application development using Java.',
-  color: 'text-red-600',
-},
-{
-  id: 16,
-  title: 'PL/SQL',
-  icon: <FaDatabase />,
-  desc: 'Experience writing stored procedures, triggers, and queries using Oracle PL/SQL.',
-  color: 'text-green-600',
-},
-{
-  id: 17,
-  title: 'Express',
-  icon: <SiExpress />,
-  desc: 'Building robust and scalable RESTful APIs with Node.js and Express.',
-  color: 'text-gray-600 dark:text-gray-300',
-},
-{
-  id: 18,
-  title: 'Next.js',
-  icon: <SiNextdotjs />,
-  desc: 'Server-side rendering and static site generation with React.',
-  color: 'text-black dark:text-white',
-},
-{
-  id: 19,
-  title: 'Speaking & Presentation',
-  icon: <FaChalkboardTeacher />,
-  desc: 'Effectively communicating technical concepts to diverse audiences.',
-  color: 'text-blue-500',
-},
-{
-  id: 20,
-  title: 'MongoDB',
-  icon: <SiMongodb />,
-  desc: 'Designing and managing NoSQL databases with MongoDB.',
-  color: 'text-green-500',
-},
-{
-  id: 21,
-  title: 'Google Firebase',
-  icon: <SiFirebase />,
-  desc: 'Developing real-time applications with Firebase services.',
-  color: 'text-yellow-500',
-},
-{
-  id: 22,
-  title: 'AWS',
-  icon: <FaAws />,
-  desc: 'Deploying and managing applications on Amazon Web Services.',
-  color: 'text-orange-500',
-},
-
-  
-];
-
-const Skills = () => {
-  const [expandedCard, setExpandedCard] = useState(null);
-
-  const toggleCard = (id) => {
-    setExpandedCard(expandedCard === id ? null : id);
-  };
-
-  return (
-    <section id="skills" className="py-20 bg-gray-100 dark:bg-gray-900 transition duration-500">
-      <motion.div
-        data-aos="fade-up" initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        viewport={{ once: true }}
-        className="max-w-6xl mx-auto px-6"
-      >
-        <h2 className="text-3xl font-bold text-center text-blue-700 dark:text-blue-400 mb-12">
-          Skills & Technologies
-        </h2>
-
-        <div data-aos="fade-up" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
-          {skills.map((skill) => (
-            <motion.div
-              data-aos="fade-up" key={skill.id}
-              className={`bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 flex flex-col items-center text-center cursor-pointer transition transform hover:scale-105 ${
-                expandedCard === skill.id ? 'shadow-2xl' : ''
-              }`}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4 }}
-              onClick={() => toggleCard(skill.id)}
-            >
-              <div data-aos="fade-up" className={`text-4xl mb-3 ${skill.color}`}>{skill.icon}</div>
-              <h3 className="text-lg font-semibold text-gray-800 dark:text-white">
-                {skill.title}
-              </h3>
-
-              <AnimatePresence>
-                {expandedCard === skill.id && (
-                  <motion.p
-                    className="mt-4 text-sm text-gray-600 dark:text-gray-300"
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: 'auto' }}
-                    exit={{ opacity: 0, height: 0 }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    {skill.desc}
-                  </motion.p>
-                )}
-              </AnimatePresence>
-            </motion.div>
-          ))}
-        </div>
-      </motion.div>
-    </section>
-  );
+const icons = {
+  linux: SiLinux,
+  virtualization: SiDocker,
+  network: FaNetworkWired,
+  terminal: FaTerminal,
+  hardware: FaTools,
+  aws: FaAws,
+  react: SiReact,
+  next: SiNextdotjs,
+  tailwind: SiTailwindcss,
+  html: SiHtml5,
+  express: SiExpress,
+  mongodb: SiMongodb,
+  firebase: SiFirebase,
+  python: SiPython,
+  java: FaJava,
+  sql: FaDatabase,
+  cogs: FaCogs,
+  brain: FaBrain,
+  opensource: SiGithub,
+  speaking: FaChalkboardTeacher,
 };
 
-export default Skills;
+export default function Skills() {
+  return (
+    <section id="stack" className="py-20 sm:py-28">
+      <div className="mx-auto w-full max-w-shell px-6 sm:px-8">
+        <Reveal>
+          <SectionHeading
+            index="03"
+            label="Stack"
+            title="Tools I reach for."
+            description="A working toolkit rather than a checklist — grouped by where each piece gets used."
+          />
+        </Reveal>
+
+        <div className="mt-12 grid gap-x-12 gap-y-12 lg:grid-cols-3">
+          {skillGroups.map((group, groupIndex) => (
+            <Reveal key={group.label} delay={groupIndex * 80}>
+              <h3 className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+                <span aria-hidden="true" className="h-2 w-2 rounded-sm bg-accent ring-1 ring-ink/30" />
+                {group.label}
+              </h3>
+              <ul className="mt-5 border-t border-ink/15">
+                {group.items.map((skill) => {
+                  const Icon = icons[skill.icon];
+                  return (
+                    <li key={skill.name} className="flex items-start gap-4 border-b border-line py-3.5">
+                      <span
+                        aria-hidden="true"
+                        className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line bg-surface text-[15px] text-ink"
+                      >
+                        <Icon />
+                      </span>
+                      <div>
+                        <p className="text-[15px] font-medium leading-snug">{skill.name}</p>
+                        <p className="mt-0.5 text-[13.5px] leading-snug text-muted">
+                          {skill.description}
+                        </p>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,377 +1,132 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { ReactTyped } from 'react-typed';
-import { FaGlobeAmericas, FaGraduationCap, FaSchool } from 'react-icons/fa';
-import { SiGoogletranslate } from 'react-icons/si';
-import { MdTranslate } from 'react-icons/md';
-import { RiSpeakLine } from 'react-icons/ri';
-import { FiDownload } from 'react-icons/fi';
-import EducationModal from '../components/EducationModal';
-import { FaReact } from "react-icons/fa";
-
-const languages = [
-  { name: 'English', icon: <FaGlobeAmericas className="text-blue-600 dark:text-blue-400" /> },
-  { name: 'Hindi', icon: <SiGoogletranslate className="text-green-600 dark:text-green-400" /> },
-  { name: 'Kannada', icon: <MdTranslate className="text-yellow-600 dark:text-yellow-400" /> },
-  { name: 'Telugu', icon: <RiSpeakLine className="text-red-600 dark:text-red-400" /> },
-];
+import { FiArrowUpRight } from 'react-icons/fi';
+import { about, certifications, education, recognition } from '../data/portfolio';
+import Reveal from './Reveal';
+import SectionHeading from './SectionHeading';
 
 export default function About() {
-  // Modal control
-  const [isOpen, setIsOpen] = useState(false);
-  const [modalContent, setModalContent] = useState({ title: '', content: '' });
-
-  const openModal = (title, content) => {
-    setModalContent({ title, content });
-    setIsOpen(true);
-  };
-
   return (
-    <section id="about" className="py-20 px-2 sm:px-6 bg-gradient-to-br from-white via-blue-50 to-blue-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 transition-colors duration-300">
-      <div data-aos="fade-up" className="max-w-5xl mx-auto text-center">
+    <section id="about" className="border-t border-line bg-surface py-20 sm:py-28">
+      <div className="mx-auto w-full max-w-shell px-6 sm:px-8">
+        <Reveal>
+          <SectionHeading index="04" label="About" title="The person behind the systems." />
+        </Reveal>
 
-        {/* SECTION TITLE */}
-        <motion.h2
-          className="text-4xl font-extrabold text-blue-700 dark:text-blue-400 mb-12 tracking-tight"
-          initial={{ opacity: 0, y: -30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-          viewport={{ once: true }}
-        >
-          About Me
-        </motion.h2>
-
-        {/* PROFILE IMAGE */}
-        <motion.div
-          data-aos="fade-up"className="relative w-44 h-44 mx-auto mb-10 rounded-full group"
-          initial={{ opacity: 0, scale: 0.85 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, type: 'spring', stiffness: 120 }}
-          viewport={{ once: true }}
-        >
-          {/* Gradient Ring */}
-          <motion.div
-            className="absolute inset-0 rounded-full bg-gradient-to-tr from-blue-500 via-purple-500 to-pink-500 p-[2px] animate-pulse group-hover:scale-110 transition-transform duration-500 blur-sm z-0"
-            initial={{ opacity: 0.7 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1 }}
-          />
-          {/* Blurry Glass Background Behind Image */}
-          <div className="absolute inset-0 rounded-full bg-white/30 dark:bg-white/10 backdrop-blur-lg z-0" />
-          {/* Image Container */}
-          <motion.div
-            whileHover={{ rotate: 2, scale: 1.07 }}
-            transition={{ type: 'spring', stiffness: 300 }}
-            className="relative w-full h-full rounded-full overflow-hidden shadow-2xl z-10"
-          >
-            <img
-              src='/profile.png'
-              alt="Profile"
-              className="w-full h-full object-cover"
-            />
-          </motion.div>
-        </motion.div>
-
-        {/* Animated Typing Bio */}
-        <motion.div
-          className="text-center text-lg text-gray-700 dark:text-gray-300 mb-8 max-w-3xl mx-auto"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-          viewport={{ once: true }}
-        >
-          <ReactTyped
-            strings={[
-              "I'm a System Administrator & Full Stack Developer with expertise in enterprise solutions.",
-              "I specialize in building secure, scalable systems and web applications.",
-              "Driven by curiosity, focused on excellence, and inspired to innovate."
-            ]}
-            typeSpeed={38}
-            backSpeed={18}
-            loop
-          />
-        </motion.div>
-
-        {/* Highlights */}
-        <motion.div
-          className="flex flex-wrap justify-center gap-3 mb-12"
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          viewport={{ once: true }}
-        >
-          {[
-            'Tech Enthusiast',
-            'FOSS Advocate',
-            'Public Speaker',
-            'Team Leader',
-            'Creative Thinker',
-            'Tech Explorer',
-          ].map((tag, i) => (
-            <motion.span
-              key={i}
-              className="px-5 py-2 text-sm rounded-full bg-blue-100 dark:bg-blue-800 text-blue-700 dark:text-blue-100 font-semibold shadow transition-transform duration-300"
-              whileHover={{ scale: 1.12, backgroundColor: "#3b82f6", color: "#fff" }}
-            >
-              {tag}
-            </motion.span>
-          ))}
-        </motion.div>
-
-        {/* Resume Button */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          viewport={{ once: true }}
-        >
-          <a
-            href="https://drive.google.com/file/d/1BJTLqMPqL4a8PXV-h6l85I_a3bfq5k0k/view?usp=sharing"
-            className="inline-flex items-center gap-2 px-7 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg shadow-lg transition font-semibold text-base"
-          >
-            <FiDownload /> View Resume
-          </a>
-        </motion.div>
-
-        {/* Why Me */}
-        <motion.div
-          className="mt-16 text-left max-w-3xl mx-auto px-2"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-        >
-          <h3 className="text-2xl font-bold text-blue-700 dark:text-blue-400 mb-5 text-center">
-            Why Me?
-          </h3>
-          <p className="text-gray-700 dark:text-gray-300 leading-relaxed text-justify">
-            With 3+ years of hands-on experience in Full Stack Development, System Administration, and Cloud Infrastructure, I deliver production-ready solutions tailored to business needs. I combine technical excellence with transparent communication and timely delivery. My approach: understand your vision, architect scalable solutions, and support you every step of the way. I don't just deliver — I innovate, organize, and inspire.
-          </p>
-        </motion.div>
-
-        {/* Languages Known */}
-        <motion.div
-          className="mt-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-        >
-          <h3 className="text-2xl font-bold text-center text-blue-700 dark:text-blue-400 mb-7">
-            Languages Known
-          </h3>
-          <div className="flex flex-wrap justify-center gap-8">
-            {languages.map((lang, idx) => (
-              <motion.div
-                key={lang.name}
-                className="flex flex-col items-center bg-gray-100 dark:bg-gray-800 p-5 rounded-xl shadow-md w-40 hover:scale-105 transition-transform duration-300"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: idx * 0.15, duration: 0.4 }}
-                viewport={{ once: true }}
-              >
-                <div className="text-4xl mb-2">{lang.icon}</div>
-                <p className="text-gray-800 dark:text-gray-200 font-semibold">{lang.name}</p>
-              </motion.div>
-            ))}
+        <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-4">
+            <Reveal as="dl" className="rounded-2xl border border-line bg-paper p-6 sm:p-7">
+              {about.facts.map((fact, index) => (
+                <div
+                  key={fact.label}
+                  className={index > 0 ? 'mt-4 border-t border-line pt-4' : undefined}
+                >
+                  <dt className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted">
+                    {fact.label}
+                  </dt>
+                  <dd className="mt-1 text-[15px] font-medium">{fact.value}</dd>
+                </div>
+              ))}
+            </Reveal>
           </div>
-        </motion.div>
 
-        {/* Certifications */}
-        <motion.div
-          className="mt-20"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-          viewport={{ once: true }}
-        >
-          <h3 className="text-2xl font-bold text-center text-blue-700 dark:text-blue-400 mb-7">
-            Certifications
-          </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            {/* Certificate 1 */}
-            <motion.div
-              className="bg-gray-100 dark:bg-gray-800 rounded-xl p-7 shadow hover:shadow-xl transition duration-300 flex items-start gap-4"
-              whileHover={{ scale: 1.04, boxShadow: "0 8px 32px rgba(59,130,246,0.15)" }}
-            >
-              <div className="text-4xl text-blue-600 dark:text-blue-400">🎯</div>
-              <div>
-                <h4 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2">
-                  Job Ready Employability Skills
-                </h4>
-                <p className="text-gray-600 dark:text-gray-300 mb-4">Wadhwani Foundation</p>
-                <a
-                  href="https://drive.google.com/file/d/1jmRfBICYjMIJrgCWzqjVu0JX9i9zmUvG/view"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition font-semibold"
+          <div className="lg:col-span-8">
+            <Reveal>
+              {about.paragraphs.map((paragraph, index) => (
+                <p
+                  key={paragraph.slice(0, 32)}
+                  className={`text-pretty text-lg leading-relaxed text-ink/85 ${
+                    index > 0 ? 'mt-5' : ''
+                  }`}
                 >
-                  View Certificate
-                </a>
-              </div>
-            </motion.div>
-            {/* Certificate 2 */}
-            <motion.div
-              className="bg-gray-100 dark:bg-gray-800 rounded-xl p-7 shadow hover:shadow-xl transition duration-300 flex items-start gap-4"
-              whileHover={{ scale: 1.04, boxShadow: "0 8px 32px rgba(139,92,246,0.15)" }}
-            >
-              <div className="text-4xl text-purple-600 dark:text-purple-400">☁️</div>
-              <div>
-                <h4 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2">
-                  Cloud Computing and Distributed Systems
-                </h4>
-                <p className="text-gray-600 dark:text-gray-300 mb-4">NPTEL, IIT Kanpur</p>
-                <a
-                  href="https://drive.google.com/file/d/1XHLM0VRQJAqZT2jwWCv60znPsLU3kOwB/view?usp=drive_link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition font-semibold"
-                >
-                  View Certificate
-                </a>
-              </div>
-            </motion.div>
-            {/* Certificate 3 */}
-            <motion.div
-              className="bg-gray-100 dark:bg-gray-800 rounded-xl p-7 shadow hover:shadow-xl transition duration-300 flex items-start gap-4"
-              whileHover={{ scale: 1.04, boxShadow: "0 8px 32px rgba(139,92,246,0.15)" }}
-            >
-              <div className="text-4xl text-purple-600 dark:text-purple-400">🔐</div>
-              <div>
-                <h4 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2">
-                  Cyber Security and Privacy
-                </h4>
-                <p className="text-gray-600 dark:text-gray-300 mb-4">NPTEL, IIT Madras</p>
-                <a
-                  href="https://drive.google.com/file/d/1-0SZTK-3VjpHYSjORnFIoQZ1fxK8xCKE/view?usp=sharing"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition font-semibold"
-                >
-                  View Certificate
-                </a>
-              </div>
-              
-            </motion.div>
-            {/* Certificate 4 */}
-            <motion.div
-              className="bg-gray-100 dark:bg-gray-800 rounded-xl p-7 shadow hover:shadow-xl transition duration-300 flex items-start gap-4"
-              whileHover={{ scale: 1.04, boxShadow: "0 8px 32px rgba(139,92,246,0.15)" }}
-            >
-              <div className="text-4xl text-purple-600 dark:text-purple-400"><FaReact /></div>
-              <div>
-                <h4 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2">
-                  React Associate Developer
-                </h4>
-                <p className="text-gray-600 dark:text-gray-300 mb-4">Infosys Springboard</p>
-                <a
-                  href="https://drive.google.com/file/d/1j4slWiFk3rYXRXoJBszrgYMHYvNMkoP2/view?usp=sharing"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition font-semibold"
-                >
-                  View Certificate
-                </a>
-              </div>
-              
-            </motion.div>
-          </div>
-        </motion.div>
-
-        {/* Education Timeline */}
-        <motion.div
-          className="mt-20"
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-        >
-          <h3 className="text-2xl font-bold text-center text-blue-700 dark:text-blue-400 mb-12">
-            Education Qualifications
-          </h3>
-          <div className="relative border-l-[3px] border-blue-500 dark:border-blue-400 pl-0 sm:pl-2 space-y-12 max-w-3xl mx-auto">
-            {/* Diploma */}
-            <motion.div
-              className="relative flex items-start"
-              whileHover={{ scale: 1.03, boxShadow: "0 8px 32px rgba(59,130,246,0.10)" }}
-              transition={{ duration: 0.4 }}
-            >
-              <div className="flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900 absolute -left-7 top-4 shadow">
-                <FaGraduationCap className="text-2xl text-blue-600 dark:text-blue-400" />
-              </div>
-              <div className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md ml-6 w-full">
-                <h4 className="text-lg font-semibold text-blue-700 dark:text-blue-300">
-                  Diploma in Computer Science & Engineering
-                </h4>
-                <p className="text-gray-600 dark:text-gray-400 text-sm">
-                  Karnataka Govt. Polytechnic, Mangalore <br /> 2023 – 2026
+                  {paragraph}
                 </p>
-                <button
-                  onClick={() =>
-                    openModal(
-                      'Diploma in CSE – Courses & Projects',
-                      <>
-                        <ul className="mt-2 text-gray-700 dark:text-gray-200 text-sm space-y-1">
-                          <li>1st Sem GPA: 9.78</li>
-                          <li>2nd Sem GPA: 9.64</li>
-                          <li>3rd Sem GPA: 10.00</li>
-                          <li>4th Sem GPA: 10.00</li>
-                          <li>5th Sem GPA: 10.00</li>
-                          <li>6th Sem GPA: 10.00</li>
-                        </ul>
-                        <p className="mt-3"><strong>Core Subjects:</strong> Data Structures, Java, Networking, Cybersecurity, Python</p>
-                        <p className="mt-2"><strong>Projects:</strong> Linux Distro from Scratch, Self-hosted VPN Server, Secure Web Auth</p>
-                        <p className="mt-2">Actively involved as Class Representative and Student Council Member. Academic Year 2023-25</p>
-                        <p className="mt-2">Member of IQAC, and Head Student Placement Coordinator, Academic Year 2025-26</p>
-                      </>
-                    )
-                  }
-                  className="mt-4 text-blue-600 hover:underline font-semibold"
-                >
-                  View Details
-                </button>
-              </div>
-            </motion.div>
-            {/* 10th Grade */}
-            <motion.div
-              className="relative flex items-start"
-              whileHover={{ scale: 1.03, boxShadow: "0 8px 32px rgba(139,92,246,0.10)" }}
-              transition={{ duration: 0.4 }}
-            >
-              <div className="flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-full bg-purple-100 dark:bg-purple-900 absolute -left-7 top-4 shadow">
-                <FaSchool className="text-2xl text-purple-600 dark:text-purple-400" />
-              </div>
-              <div className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md ml-6 w-full">
-                <h4 className="text-lg font-semibold text-purple-700 dark:text-purple-300">
-                  10th Grade – CBSE Board
-                </h4>
-                <p className="text-gray-600 dark:text-gray-400 text-sm">
-                  The Narayana Group, BLR-BGT <br /> 2022 – 2023
-                </p>
-                <button
-                  onClick={() =>
-                    openModal(
-                      '10th Grade Highlights',
-                      <>
-                        <p className="text-sm text-gray-800 dark:text-gray-200 mt-2">
-                          Percentage: <strong>88.2%</strong>
-                        </p>
-                        <p>Achieved distinction with strong scores in Mathematics and Science.</p>
-                        <p className="mt-2">Awarded <strong>Student of the Year</strong> and elected as Student Body President.</p>
-                      </>
-                    )
-                  }
-                  className="mt-4 text-purple-600 hover:underline font-semibold"
-                >
-                  View Details
-                </button>
-              </div>
-            </motion.div>
-          </div>
-        </motion.div>
+              ))}
+            </Reveal>
 
-        {/* Education Modal */}
-        <EducationModal isOpen={isOpen} setIsOpen={setIsOpen} title={modalContent.title} content={modalContent.content} />
+            <Reveal className="mt-14">
+              <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+                Education
+              </h3>
+              <div className="mt-6 space-y-9 border-l border-ink/15 pl-6 sm:pl-8">
+                {education.map((item) => (
+                  <div key={item.qualification} className="relative">
+                    <span
+                      aria-hidden="true"
+                      className="absolute -left-[32.5px] top-2 h-2 w-2 rounded-full bg-accent ring-1 ring-ink/40 sm:-left-[40.5px]"
+                    />
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                      <h4 className="text-lg font-medium tracking-tight">{item.qualification}</h4>
+                      <span className="font-mono text-[11px] tracking-[0.08em] text-muted">
+                        {item.period}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-sm text-muted">{item.institution}</p>
+                    <ul className="mt-3 space-y-1.5">
+                      {item.points.map((point) => (
+                        <li key={point} className="text-[14.5px] leading-relaxed text-ink/80">
+                          {point}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+        </div>
+
+        <div className="mt-20 grid gap-12 border-t border-line pt-14 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-5">
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+              Certifications
+            </h3>
+            <ul className="mt-5 border-t border-ink/15">
+              {certifications.map((cert) => (
+                <li key={cert.title} className="border-b border-line">
+                  <a
+                    href={cert.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-start justify-between gap-4 py-4"
+                  >
+                    <span>
+                      <span className="block text-[15px] font-medium leading-snug">
+                        {cert.title}
+                      </span>
+                      <span className="mt-0.5 block font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
+                        {cert.issuer}
+                      </span>
+                    </span>
+                    <FiArrowUpRight
+                      aria-hidden="true"
+                      className="mt-1 shrink-0 text-lg text-muted transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink"
+                    />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+
+          <Reveal className="lg:col-span-7" delay={80}>
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+              Recognition
+            </h3>
+            <ul className="mt-5 grid gap-x-8 border-t border-ink/15 sm:grid-cols-2">
+              {recognition.map((item) => (
+                <li key={item.title} className="border-b border-line py-4">
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    {item.year && (
+                      <span className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-muted">
+                        {item.year}
+                      </span>
+                    )}
+                    <h4 className="text-[15px] font-medium leading-snug">{item.title}</h4>
+                  </div>
+                  <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted">{item.detail}</p>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
       </div>
     </section>
   );
